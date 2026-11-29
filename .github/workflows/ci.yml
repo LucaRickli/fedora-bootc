@@ -177,7 +177,7 @@ jobs:
       # renovate: datasource=github-releases depName=zizmorcore/zizmor
       ZIZMOR_VERSION: "v1.33.1"
       # renovate: datasource=npm depName=renovate
-      RENOVATE_VERSION: "44.263.1"
+      RENOVATE_VERSION: "44.263.5"
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -275,7 +275,7 @@ jobs:
       - name: Install cosign
         uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
-          cosign-release: "v3.1.5"
+          cosign-release: "v3.1.6"
 
       - name: Install gh
         run: base/.github/actions/install-tools/install.sh "${RUNNER_TEMP}/verifiers" gh
@@ -348,7 +348,7 @@ jobs:
       - name: Install cosign
         uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
-          cosign-release: "v3.1.5"
+          cosign-release: "v3.1.6"
 
       - name: Push, sign, verify and promote on a local registry
         run: |
