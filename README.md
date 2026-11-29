@@ -32,6 +32,7 @@ The OS includes this software:
 - Fingerprint authentication, for machines with a fingerprint reader
 - A local LLM server, off by default
 - dae, an eBPF transparent proxy, off by default
+- The Wazuh agent, off by default
 
 Some features in [`features/`](features/) have a README with notes on using
 them.

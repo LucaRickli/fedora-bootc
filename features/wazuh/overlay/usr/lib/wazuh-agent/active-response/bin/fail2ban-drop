@@ -1,0 +1,95 @@
+#!/usr/bin/python3 -I
+#
+# Wazuh active response: ban an alert's source address through fail2ban's
+# wazuh jail (features/fail2ban/), next to the SSH and XRDP bans. The Wazuh
+# manager runs it on this machine for the alerts its configuration names
+# (features/wazuh/README.md); wazuh-execd passes the alert as one line of JSON
+# on stdin.
+#
+# It bans by logging one line to the journal, as root:
+#
+#   ban 203.0.113.9 for Wazuh rule 5763
+#
+# and the jail (filter.d/wazuh.conf) bans that address on every TCP port for
+# its bantime. fail2ban keeps the ban, ends it, never bans its ignoreip, and
+# `fail2ban-client status wazuh` lists it. Wazuh's own firewall responses
+# (firewall-drop, firewalld-drop) cannot run on this image: they take their
+# lock in active-response/bin, which is read-only here.
+#
+# Stateless: it sends wazuh-execd no keys back, so execd keeps no timeout list
+# and never runs it with "delete". A <timeout> in the manager's configuration
+# has no effect; the jail's bantime decides. Like Wazuh's own responses, it
+# writes what it got and did to /var/ossec/logs/active-responses.log, which the
+# agent sends to the manager. Nothing goes to stdout: execd reads that for
+# the keys.
+import ipaddress
+import json
+import os
+import sys
+import syslog
+import time
+
+NAME = "active-response/bin/fail2ban-drop"
+AR_LOG = "/var/ossec/logs/active-responses.log"
+# The journal identifier that filter.d/wazuh.conf matches, with _UID=0.
+IDENT = "fail2ban-drop"
+
+
+def ar_log(message):
+    """Append a line to active-responses.log, in the format of Wazuh's own responses."""
+    line = "%s %s: %s\n" % (time.strftime("%Y/%m/%d %H:%M:%S"), NAME, message)
+    try:
+        # Never through a link, as Wazuh's own responses open it; the boot
+        # creates it (tmpfiles.d/wazuh-agent.conf).
+        fd = os.open(AR_LOG, os.O_WRONLY | os.O_APPEND | os.O_NOFOLLOW | os.O_CLOEXEC)
+    except OSError:
+        return
+    with os.fdopen(fd, "a") as log:
+        log.write(line)
+
+
+def ban_message(request):
+    """The journal line that bans the alert's source address; None when there is nothing to ban."""
+    if not isinstance(request, dict) or request.get("command") != "add":
+        return None
+    parameters = request.get("parameters")
+    alert = parameters.get("alert") if isinstance(parameters, dict) else None
+    data = alert.get("data") if isinstance(alert, dict) else None
+    srcip = data.get("srcip") if isinstance(data, dict) else None
+    if not isinstance(srcip, str):
+        return None
+    try:
+        # One address, written the canonical way, never a network or a name:
+        # it becomes a firewall rule.
+        address = ipaddress.ip_address(srcip.strip())
+    except ValueError:
+        return None
+    rule = alert.get("rule")
+    rule_id = str(rule.get("id", "")) if isinstance(rule, dict) else ""
+    if rule_id.isascii() and rule_id.isdigit():
+        return "ban %s for Wazuh rule %s" % (address, rule_id)
+    return "ban %s" % address
+
+
+def main():
+    line = sys.stdin.readline()
+    ar_log("Starting")
+    ar_log(line.rstrip("\n"))
+    try:
+        request = json.loads(line)
+    except ValueError:
+        ar_log("Invalid input format")
+        return 1
+    message = ban_message(request)
+    if message is None:
+        ar_log("Nothing to ban: not an 'add' with a valid 'srcip'")
+    else:
+        syslog.openlog(IDENT, syslog.LOG_PID, syslog.LOG_AUTH)
+        syslog.syslog(syslog.LOG_NOTICE, message)
+        ar_log(message)
+    ar_log("Ended")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

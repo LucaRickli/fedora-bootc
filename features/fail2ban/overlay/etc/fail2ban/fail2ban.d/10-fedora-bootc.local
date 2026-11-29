@@ -1,0 +1,7 @@
+# fail2ban's own log goes to the journal, with every other service's on this
+# image, instead of a file of its own: `journalctl -u fail2ban` shows the
+# bans, and the Wazuh agent, which reads the journal, sends them to its
+# manager (features/wazuh/). fail2ban reads this option from [Definition].
+
+[Definition]
+logtarget = SYSTEMD-JOURNAL

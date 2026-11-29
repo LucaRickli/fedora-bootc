@@ -71,7 +71,7 @@ The repository has these features:
 | `containers`     | podman and toolbox, Docker next to them, and the podman API socket                                                                                                                       |
 | `dae`            | dae, an eBPF transparent proxy, installed but off                                                                                                                                        |
 | `desktop`        | The graphical base without GNOME, the Noctalia shell, portals, keyring, SSH agent, file manager, audio, and dark mode                                                                    |
-| `fail2ban`       | Bans hosts after repeated login failures on SSH and XRDP                                                                                                                                 |
+| `fail2ban`       | Bans hosts after repeated login failures on SSH and XRDP, and the addresses that a Wazuh manager's active responses name                                                                 |
 | `fingerprint`    | fprintd and pam_fprintd: a fingerprint for `sudo`, polkit prompts, and the lock screen; the login screen and remote logins take the password only                                        |
 | `flatpak`        | Flatpak with the Flathub and Devolutions remotes                                                                                                                                         |
 | `llm`            | shimmy, a local LLM server, off by default                                                                                                                                               |
@@ -85,4 +85,5 @@ The repository has these features:
 | `terminal`       | fish, ghostty, and fastfetch                                                                                                                                                             |
 | `updates`        | The signature policy for updates and the dev container, and a masked auto-update timer                                                                                                   |
 | `virtualization` | QEMU/KVM, libvirt, and Virtual Machine Manager                                                                                                                                           |
+| `wazuh`          | The Wazuh agent, off by default, with its state in `/var/ossec` and bans through fail2ban                                                                                                |
 | `xrdp`           | Remote desktop on port 3389                                                                                                                                                              |

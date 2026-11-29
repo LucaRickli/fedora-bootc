@@ -1,5 +1,6 @@
-# Bans hosts that keep failing to log in to sshd or xrdp, as firewalld rich
-# rules. Config: overlay/etc/fail2ban/ (the xrdp filter is the image's own;
+# Bans hosts that keep failing to log in to sshd or xrdp, and the addresses a
+# Wazuh manager names (the wazuh feature), as firewalld rich rules. Config:
+# overlay/etc/fail2ban/ (the xrdp and wazuh filters are the image's own;
 # fail2ban has none upstream).
 fail2ban-server
 fail2ban-firewalld

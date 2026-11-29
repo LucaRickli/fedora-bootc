@@ -107,6 +107,15 @@
       "groupSlug": "build-{{depNameSanitized}}"
     },
     {
+      "description": "The Wazuh agent (features/wazuh/packages.txt) must not be newer than the manager it reports to, which Renovate cannot see: never automerged, never in the weekly PR (one non-automerge update would hold the whole group), merged by hand once the manager runs that version or a newer one",
+      "matchPackageNames": [
+        "wazuh/wazuh"
+      ],
+      "groupName": "Wazuh agent",
+      "groupSlug": "wazuh-agent",
+      "automerge": false
+    },
+    {
       "description": "A crates.io pin (features/llm/build.sh) is an exact version: Renovate's default cargo versioning would read 2.6.4 as the range ^2.6.4 and never propose an update",
       "matchDatasources": [
         "crate"
@@ -250,6 +259,17 @@
       ],
       "matchStrings": [
         "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: extractVersion=(?<extractVersion>\\S+))?\\s+(?:ARG )?[A-Z0-9_]+=(?<currentValue>\\S+)(?:\\s+[A-Z0-9_]+_COMMIT=(?<currentDigest>[0-9a-f]{40})\\b)?"
+      ],
+      "extractVersionTemplate": "{{#if extractVersion}}{{{extractVersion}}}{{else}}^(?<version>.+)${{/if}}"
+    },
+    {
+      "customType": "regex",
+      "description": "An RPM pinned to a version in a feature's packages.txt, under a '# renovate: datasource=... depName=...' comment: the version at the end of the NAME-VERSION line below it (features/wazuh/)",
+      "managerFilePatterns": [
+        "/^features/[^/]+/packages\\.txt$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: extractVersion=(?<extractVersion>\\S+))?\\n[a-z0-9][a-z0-9._+-]*?-(?<currentValue>\\d+(?:\\.\\d+)+)\\n"
       ],
       "extractVersionTemplate": "{{#if extractVersion}}{{{extractVersion}}}{{else}}^(?<version>.+)${{/if}}"
     }

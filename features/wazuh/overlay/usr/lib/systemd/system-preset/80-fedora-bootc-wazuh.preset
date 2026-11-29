@@ -1,0 +1,4 @@
+# Off until a machine is set up to report to a Wazuh manager
+# (features/wazuh/README.md). Without a manager address, the agent refuses to
+# start anyway.
+disable wazuh-agent.service

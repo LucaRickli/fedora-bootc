@@ -1,0 +1,12 @@
+# Wazuh's repository, as Wazuh's documentation gives it, plus includepkgs: it
+# also carries the manager, indexer and dashboard, and the image takes only
+# the agent from it. dnf imports the gpgkey on first use and checks every
+# package against it. image/packages.sh copies this file in ahead of the dnf
+# install (the overlays arrive after that step).
+[wazuh]
+name=Wazuh
+baseurl=https://packages.wazuh.com/4.x/yum/
+gpgcheck=1
+gpgkey=https://packages.wazuh.com/key/GPG-KEY-WAZUH
+enabled=1
+includepkgs=wazuh-agent

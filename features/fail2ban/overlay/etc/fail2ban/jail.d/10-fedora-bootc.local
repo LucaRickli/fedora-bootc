@@ -6,7 +6,8 @@
 #
 # For SSH this adds to OpenSSH 9.8+'s own PerSourcePenalties (capped at ten
 # minutes): a ban at the firewall, for an hour. XRDP has no equivalent, so
-# there the jail is the whole protection.
+# there the jail is the whole protection. The wazuh jail bans what a Wazuh
+# manager asks for, the same way.
 
 [DEFAULT]
 # These services log to the journal, not /var/log/secure.
@@ -26,4 +27,15 @@ enabled = true
 enabled  = true
 filter   = xrdp
 port     = 3389
+protocol = tcp
+
+# What the Wazuh manager's active responses ban (features/wazuh/): the
+# agent's fail2ban-drop response logs one line per ban, and one is enough.
+# Every TCP port, since the manager names an address, not a service. Matches
+# nothing while the agent is off.
+[wazuh]
+enabled  = true
+filter   = wazuh
+maxretry = 1
+port     = 1-65535
 protocol = tcp
