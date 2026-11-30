@@ -1,0 +1,8 @@
+# The Wazuh agent, from Wazuh's repository (overlay/etc/yum.repos.d/), at the
+# version below. An agent must not be newer than the manager it reports to,
+# so the version moves only when its Renovate PR is merged, by hand, after the
+# manager is upgraded (renovate.json). Off by default (the preset). The
+# package installs everything in /var/ossec; post-install.sh moves it to /usr
+# and setup.sh makes each machine's /var/ossec at boot.
+# renovate: datasource=github-releases depName=wazuh/wazuh extractVersion=^v(?<version>.+)$
+wazuh-agent-4.14.10
