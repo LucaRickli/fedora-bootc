@@ -12,8 +12,8 @@ set -euxo pipefail
 # Renovate bumps both together; a tag moved upstream gets a PR of its own
 # that is never automerged.
 # renovate: datasource=github-tags depName=noctalia-dev/noctalia-greeter
-GREETER_VERSION=v1.7.1
-GREETER_COMMIT=2726e75375d95d5458d021f76c330ab14f6a5d03
+GREETER_VERSION=v1.7.2
+GREETER_COMMIT=2e374531d33641146a421708c82605e63275842f
 
 version=${GREETER_VERSION#v}
 top=/tmp/rpmbuild       # /root is a dangling symlink in the base image
