@@ -5,4 +5,4 @@
 # package installs everything in /var/ossec; post-install.sh moves it to /usr
 # and setup.sh makes each machine's /var/ossec at boot.
 # renovate: datasource=github-releases depName=wazuh/wazuh extractVersion=^v(?<version>.+)$
-wazuh-agent-4.14.10
+wazuh-agent-4.14.11
