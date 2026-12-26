@@ -275,7 +275,7 @@ jobs:
       - name: Install cosign
         uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
-          cosign-release: "v3.1.6"
+          cosign-release: "v3.1.7"
 
       - name: Install gh
         run: base/.github/actions/install-tools/install.sh "${RUNNER_TEMP}/verifiers" gh
@@ -325,7 +325,7 @@ jobs:
       # The distribution project's own image on ghcr.io, not Docker Hub's
       # `registry`, which rate-limits anonymous pulls.
       # renovate: datasource=docker depName=ghcr.io/distribution/distribution
-      REGISTRY_VERSION: "3.1.4"
+      REGISTRY_VERSION: "3.1.5"
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -348,7 +348,7 @@ jobs:
       - name: Install cosign
         uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
-          cosign-release: "v3.1.6"
+          cosign-release: "v3.1.7"
 
       - name: Push, sign, verify and promote on a local registry
         run: |
