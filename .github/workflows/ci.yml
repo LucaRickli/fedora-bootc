@@ -175,7 +175,7 @@ jobs:
       # renovate: datasource=docker depName=docker.io/rhysd/actionlint
       ACTIONLINT_VERSION: "1.7.12"
       # renovate: datasource=github-releases depName=zizmorcore/zizmor
-      ZIZMOR_VERSION: "v1.33.1"
+      ZIZMOR_VERSION: "v1.34.0"
       # renovate: datasource=npm depName=renovate
       RENOVATE_VERSION: "44.264.1"
     steps:
